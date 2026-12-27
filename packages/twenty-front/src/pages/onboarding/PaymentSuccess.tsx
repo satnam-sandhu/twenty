@@ -1,3 +1,5 @@
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { SubTitle } from '@/auth/components/SubTitle';
 import { OnboardingAnimatedReveal } from '@/onboarding/components/OnboardingAnimatedReveal';
 import { OnboardingVerifyLayout } from '@/onboarding/components/OnboardingVerifyLayout';
@@ -53,6 +55,8 @@ export const PaymentSuccess = () => {
 
       if (isDefined(refreshedSubscriptionStatus)) {
         enterWorkspaceAfterOnboardingCheckout();
+        cauldronClient.track('subscription_confirmed', { subscription_status: refreshedSubscriptionStatus });
+
         return;
       }
 

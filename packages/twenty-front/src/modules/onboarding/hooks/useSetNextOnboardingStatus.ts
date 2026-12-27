@@ -1,3 +1,5 @@
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { isDefined } from 'twenty-shared/utils';
 
 import { currentUserState } from '@/auth/states/currentUserState';
@@ -65,6 +67,8 @@ export const useSetNextOnboardingStatus = () => {
           isOnboardingAiChatEnabled && currentUser?.isWorkspaceCreator === true,
         );
         store.set(hasOpenedWorkspaceSetupChatSidePanelState.atom, false);
+        cauldronClient.track('onboarding_completed', { onboarding_status: nextOnboardingStatus });
+
       }
     },
     [

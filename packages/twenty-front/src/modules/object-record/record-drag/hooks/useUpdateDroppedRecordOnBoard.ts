@@ -1,3 +1,5 @@
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { useStore } from 'jotai';
 
 import { RecordBoardContext } from '@/object-record/record-board/contexts/RecordBoardContext';
@@ -183,6 +185,8 @@ export const useUpdateDroppedRecordOnBoard = () => {
       });
 
       await updateOneRecord({
+      cauldronClient.track('record_stage_changed', { record_id: recordId, stage: targetRecordGroupValue });
+
         idToUpdate: recordId,
         updateOneRecordInput,
       });

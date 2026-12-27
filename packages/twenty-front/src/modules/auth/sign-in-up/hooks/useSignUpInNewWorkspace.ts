@@ -1,3 +1,5 @@
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { useAuth } from '@/auth/hooks/useAuth';
 import { affiliatePartnerNameState } from '@/auth/states/affiliatePartnerNameState';
 import { useUploadNewWorkspaceLogo } from '@/auth/sign-in-up/hooks/useUploadNewWorkspaceLogo';
@@ -62,6 +64,8 @@ export const useSignUpInNewWorkspace = () => {
       setAffiliatePartnerName(null);
 
       const workspaceId = data.signUpInNewWorkspace.workspace.id;
+      cauldronClient.track('sign_up_new_workspace', { workspace_id: workspaceId });
+
 
       if (isDefined(logo)) {
         try {
