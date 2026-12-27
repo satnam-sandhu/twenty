@@ -8,6 +8,14 @@ import {
 } from '~/generated-metadata/graphql';
 import { doNotTranslate } from 'twenty-shared/i18n';
 
+import { createClient } from 'helix-cauldron';
+
+export const cauldronClient = createClient({
+  key: process.env.CAULDRON_KEY,
+  host: process.env.CAULDRON_HOST,
+});
+
+
 export const ANALYTICS_COOKIE_NAME = 'analyticsCookie';
 export const getSessionId = (): string => {
   const cookie: { [key: string]: string } = {};

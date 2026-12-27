@@ -4,6 +4,8 @@ import {
   useMutation,
 } from '@apollo/client/react';
 import { useCallback } from 'react';
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { AppPath } from 'twenty-shared/types';
 
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
@@ -525,6 +527,10 @@ export const useAuth = () => {
 
       const { loginToken, workspace, isEmailVerified } =
         signUpInWorkspaceResult.data.signUpInWorkspace;
+        if (workspaceInviteHash) {
+  cauldronClient.track('workspace_invite_accepted', { workspace_id: workspace.id });
+}
+
 
       if (isEmailVerificationRequired && !isEmailVerified) {
         setSearchParams({ email });

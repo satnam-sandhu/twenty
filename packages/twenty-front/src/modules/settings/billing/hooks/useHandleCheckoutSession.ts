@@ -1,3 +1,5 @@
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
@@ -49,6 +51,8 @@ export const useHandleCheckoutSession = ({
         });
         return;
       }
+      cauldronClient.track('checkout_started', { plan });
+
       redirect(data.checkoutSession.url);
     } catch (error) {
       const toastOptions =

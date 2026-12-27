@@ -1,3 +1,5 @@
+import { cauldronClient } from '@/analytics/hooks/useEventTracker';
+
 import { onboardingConfigState } from '@/client-config/states/onboardingConfigState';
 import { ONBOARDING_SKIP_DIALOG_IDS } from '@/onboarding/constants/OnboardingSkipDialogIds';
 import { useOnboardingStepEnterHotkey } from '@/onboarding/hooks/useOnboardingStepEnterHotkey';
@@ -180,6 +182,8 @@ export const useInviteTeam = () => {
         }
 
         if (sentInvitationsCount > 0) {
+        cauldronClient.track('invites_sent', { sent_invitations_count: sentInvitationsCount });
+
           enqueueToast({
             status: 'success',
             children: t`Invite link sent to email addresses`,

@@ -77,5 +77,8 @@
     "singleQuote": true,
     "trailingComma": "all",
     "endOfLine": "lf"
+  },
+  "dependencies": {
+    "helix-cauldron": "0.1.0"
   }
 }
